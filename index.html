@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GUITARIUM - Premium Guitars</title>
+
+    <link rel="stylesheet" href="./dist/css/style.css" />
+
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2IAtCtB-EOvu4CNNgNZxlcFetk8Krhpc7GQ&s">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+
+<body>
+    <!-- NOTIFICATION -->
+    <div class="custom-notification" id="notification">
+        <i class="ri-checkbox-circle-fill"></i>
+        <span id="notification-text">Success</span>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-box">
+                <a href="#hero" class="logo">
+                    <h1 class="robotoslab">
+                        <i class="ri-guitar-fill"></i>
+                        GUITARIUM
+                    </h1>
+                </a>
+
+                <ul class="menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#service">Service</a></li>
+                    <li><a href="#product">Guitars</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" id="openOrderHistory">Order History</a></li>
+                </ul>
+
+                <div class="nav-right">
+                    <div class="balance-box">
+                        <i class="ri-wallet-3-fill"></i>
+                        <span>YOUR BALANCE</span>
+                        <strong id="userBalance">Rp 100.000.000.000</strong>
+                    </div>
+
+                    <button class="nav-btn" id="search-btn" title="Search">
+                        <i class="ri-search-line"></i>
+                    </button>
+
+                    <button class="nav-btn wishlist-btn" id="wishlist-btn" title="Wishlist">
+                        <i class="ri-heart-3-line"></i>
+                        <span class="wishlist-count">0</span>
+                    </button>
+
+                    <button class="nav-btn cart-btn" id="cart-btn" title="Shopping Bag">
+                        <i class="ri-shopping-bag-3-line"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+
+                    <button class="nav-btn mobile-menu-btn">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <i class="ri-search-line search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search guitars, picks, amps, strings, capo..." />
+
+            <button type="button" id="closeSearch" class="search-action close-search-btn" title="Close Search">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero robotoslab" id="hero">
+        <div class="container">
+            <div class="hero-box">
+                <div class="hero-content" data-aos="fade-right">
+                    <span class="badge">
+    <i class="ri-fire-fill"></i>
+    Limited Promo • 30% OFF
+</span>
+
+                    <h1>Premium<br />Guitars Collection</h1>
+
+                    <p>
+                        Discover premium electric guitars, acoustic guitars,
+                        picks, amps, strings, and capos for every guitarist.
+                    </p>
+
+                    <div class="promo-box">
+                        <h3>
+    <i class="ri-timer-flash-fill"></i>
+    30% Promo Ends In
+</h3>
+
+                        <div class="countdown">
+                            <div class="time-box">
+                                <span id="days">06</span>
+                                <small>Days</small>
+                            </div>
+                            <div class="time-box">
+                                <span id="hours">00</span>
+                                <small>Hours</small>
+                            </div>
+                            <div class="time-box">
+                                <span id="minutes">00</span>
+                                <small>Minutes</small>
+                            </div>
+                            <div class="time-box">
+                                <span id="seconds">00</span>
+                                <small>Seconds</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+<!-- Letakkan kode ini DI LUAR .hero-content, tepat di bawah .hero-box -->
+
+<!-- LIMITED STOCK SPECIAL GUITAR -->
+<div class="limited-stock-box" id="limitedStockBox">
+    <!-- Left: Image -->
+    <img src="./assets/KurtCobain1959MartinD-18E.webp"
+         alt="Kurt Cobain's 1959 Martin D-18E"
+         class="limited-stock-image">
+
+    <!-- Right: Content -->
+    <div class="limited-stock-content">
+        <span class="limited-badge">
+            <i class="ri-alarm-warning-fill"></i>
+            Only 1 Stock Available
+        </span>
+
+        <h3>Kurt Cobain's 1959 Martin D-18E</h3>
+
+        <p class="limited-stock-price">
+            Rp 93.000.000.000
+        </p>
+
+        <p class="limited-stock-status" id="limitedStockStatus">
+            Stock Available: 1
+        </p>
+
+        <button class="btn-primary"
+                id="buyLimitedStock"
+                type="button">
+            <i class="ri-shopping-bag-line"></i>
+            Add to Bag
+        </button>
+    </div>
+</div>
+                    
+                    <div class="hero-buttons">
+                        <a href="#product" class="btn-primary">
+                            <i class="ri-shopping-bag-line"></i>
+                            Shop Now
+                        </a>
+
+                        <button class="btn-secondary" id="heroDetailBtn">
+                            <i class="ri-image-line"></i>
+                            Product Details
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                <img id="heroSlideshow" src="https://images3.alphacoders.com/589/thumb-1920-58905.jpg" class="hero-img" />
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="layanan" id="service">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <span>WHY CHOOSE US</span>
+                <h2>Trusted Guitar Store</h2>
+            </div>
+
+            <div class="layanan-box">
+                <div class="box" data-aos="zoom-in">
+                    <i class="ri-star-fill"></i>
+                    <h2>Best Sellers</h2>
+                    <p>Top-rated guitars and accessories.</p>
+                </div>
+
+                <div class="box" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="ri-price-tag-3-fill"></i>
+                    <h2>Affordable Guitars</h2>
+                    <p>Great quality at realistic prices.</p>
+                </div>
+
+                <div class="box" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="ri-graduation-cap-fill"></i>
+                    <h2>Recommended for Beginners</h2>
+                    <p>Perfect starter instruments and accessories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRODUCTS ===================== -->
+    <section class="product" id="product">
+        <div class="container">
+            <div class="section-heading" data-aos="fade-up">
+                <span>OUR COLLECTION</span>
+                <h2>Premium Guitar Products</h2>
+            </div>
+
+            <div class="category-filter" data-aos="fade-up">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="electric">Electric</button>
+                <button class="category-btn" data-category="acoustic">Acoustic</button>
+                <button class="category-btn" data-category="pick">Pick</button>
+                <button class="category-btn" data-category="amp">Amp</button>
+                <button class="category-btn" data-category="string">String</button>
+                <button class="category-btn" data-category="capo">Capo</button>
+            </div>
+
+            <div class="product-box">
+
+                <!-- ELECTRIC GUITARS -->
+                <div class="product-card" data-category="electric">
+                    <div class="product-image">
+                        <img src="./assets/FenderStratocaster.jpeg" alt="Fender Stratocaster" />
+                        <span class="product-badge">Best Seller</span>
+                        <button class="wishlist-toggle" data-name="Fender Stratocaster" data-price="18500000" data-image="./assets/FenderStratocaster.jpeg" data-category="electric"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electric Guitar</span>
+                        <h3>Fender Stratocaster</h3>
+                        <p class="product-desc">Legendary tone and iconic design.</p>
+                        <div class="product-price"><span class="new-price">Rp 18.500.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Fender Stratocaster" data-price="18500000" data-image="./assets/FenderStratocaster.jpeg" data-category="electric"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="electric">
+                    <div class="product-image">
+                        <img src="./assets/GibsonLesPaulStandard.jpeg" alt="Gibson Les Paul Standard" />
+                        <button class="wishlist-toggle" data-name="Gibson Les Paul Standard" data-price="42000000" data-image="./assets/GibsonLesPaulStandard.jpeg" data-category="electric"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electric Guitar</span>
+                        <h3>Gibson Les Paul Standard</h3>
+                        <p class="product-desc">Warm sustain and classic rock tone.</p>
+                        <div class="product-price"><span class="new-price">Rp 42.000.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Gibson Les Paul Standard" data-price="42000000" data-image="./assets/GibsonLesPaulStandard.jpeg" data-category="electric"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="electric">
+                    <div class="product-image">
+                        <img src="./assets/GibsonFlyingV.jpg" alt="Gibson Flying V" />
+                        <button class="wishlist-toggle" data-name="Gibson Flying V" data-price="36000000" data-image="./assets/GibsonFlyingV.jpg" data-category="electric"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electric Guitar</span>
+                        <h3>Gibson Flying V</h3>
+                        <p class="product-desc">Aggressive shape and powerful sound.</p>
+                        <div class="product-price"><span class="new-price">Rp 36.000.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Gibson Flying V" data-price="36000000" data-image="./assets/GibsonFlyingV.jpg" data-category="electric"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="electric">
+                    <div class="product-image">
+                        <img src="./assets/epiphonesheartoniipro.jpeg" alt="Epiphone Sheraton II Pro" />
+                        <button class="wishlist-toggle" data-name="Epiphone Sheraton II Pro" data-price="14500000" data-image="./assets/epiphonesheartoniipro.jpeg" data-category="electric"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electric Guitar</span>
+                        <h3>Epiphone Sheraton II Pro</h3>
+                        <p class="product-desc">Elegant semi-hollow versatility.</p>
+                        <div class="product-price"><span class="new-price">Rp 14.500.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Epiphone Sheraton II Pro" data-price="14500000" data-image="./assets/epiphonesheartoniipro.jpeg" data-category="electric"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="electric">
+                    <div class="product-image">
+                        <img src="./assets/GibsonExplorer.webp" alt="Gibson Explorer 2011" />
+                        <button class="wishlist-toggle" data-name="Gibson Explorer 2011" data-price="81600000" data-image="./assets/GibsonExplorer.webp" data-category="electric"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electric Guitar</span>
+                        <h3>Gibson Explorer 2011</h3>
+                        <p class="product-desc">Elegant design.</p>
+                        <div class="product-price"><span class="new-price">Rp 81.600.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Gibson Explorer 2011" data-price="81600000" data-image="./assets/GibsonExplorer.webp" data-category="electric"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="electric">
+                    <div class="product-image">
+                        <img src="./assets/YamahaPasificaPac611.jpeg" alt="Yamaha Pacifica PAC611" />
+                        <span class="product-badge beginner">Beginner</span>
+                        <button class="wishlist-toggle" data-name="Yamaha Pacifica PAC611" data-price="9800000" data-image="./assets/YamahaPasificaPac611.jpeg" data-category="electric"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electric Guitar</span>
+                        <h3>Yamaha Pacifica PAC611</h3>
+                        <p class="product-desc">Recommended for serious beginners.</p>
+                        <div class="product-price"><span class="new-price">Rp 9.800.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Yamaha Pacifica PAC611" data-price="9800000" data-image="./assets/YamahaPasificaPac611.jpeg" data-category="electric"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACOUSTIC -->
+                <div class="product-card" data-category="acoustic">
+                    <div class="product-image">
+                        <img src="./assets/YamahaF310_2.jpeg" alt="Yamaha F310" />
+                        <span class="product-badge beginner">Beginner</span>
+                        <button class="wishlist-toggle" data-name="Yamaha F310" data-price="1950000" data-image="./assets/YamahaF310_2.jpeg" data-category="acoustic"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Acoustic Guitar</span>
+                        <h3>Yamaha F310</h3>
+                        <p class="product-desc">Best affordable beginner acoustic.</p>
+                        <div class="product-price"><span class="new-price">Rp 1.950.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Yamaha F310" data-price="1950000" data-image="./assets/YamahaF310_2.jpeg" data-category="acoustic"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="acoustic">
+                    <div class="product-image">
+                        <img src="./assets/MartinD-45.jpg" alt="Martin D-45" />
+                        <span class="product-badge expensive">Most Expensive</span>
+                        <button class="wishlist-toggle" data-name="Martin D-45" data-price="251950000" data-image="./assets/MartinD-45.jpg" data-category="acoustic"><i class="ri-heart-3-line"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Acoustic Guitar</span>
+                        <h3>Martin D-45</h3>
+                        <p class="product-desc">Nice design, chilling sound.</p>
+                        <div class="product-price"><span class="new-price">Rp 251.950.000</span></div>
+                        <div class="product-actions">
+                            <button class="details-btn">Details</button>
+                            <button class="add-cart" data-name="Martin D-45" data-price="251950000" data-image="./assets/MartinD-45.jpg" data-category="acoustic"><i class="ri-shopping-bag-line"></i>Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PICKS -->
+                <div class="product-card" data-category="pick">
+                    <div class="product-image"><img src="./assets/BluePick.jpeg" alt="Blue Pick" /><button class="wishlist-toggle" data-name="Blue Pick" data-price="15000" data-image="./assets/BluePick.jpeg" data-category="pick"><i class="ri-heart-3-line"></i></button></div>
+                    <div class="product-info"><span class="product-category">Pick</span><h3>Blue Pick</h3><p class="product-desc">Comfortable medium gauge pick.</p><div class="product-price"><span class="new-price">Rp 15.000</span></div><div class="product-actions"><button class="add-cart" data-name="Blue Pick" data-price="15000" data-image="./assets/BluePick.jpeg" data-category="pick"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div>
+                </div>
+
+                <div class="product-card" data-category="pick">
+                    <div class="product-image"><img src="./assets/RedPick.jpeg" alt="Red Pick" /><button class="wishlist-toggle" data-name="Red Pick" data-price="15000" data-image="./assets/RedPick.jpeg" data-category="pick"><i class="ri-heart-3-line"></i></button></div>
+                    <div class="product-info"><span class="product-category">Pick</span><h3>Red Pick</h3><p class="product-desc">Bright and responsive feel.</p><div class="product-price"><span class="new-price">Rp 15.000</span></div><div class="product-actions"><button class="add-cart" data-name="Red Pick" data-price="15000" data-image="./assets/RedPick.jpeg" data-category="pick"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div>
+                </div>
+
+                <div class="product-card" data-category="pick">
+                    <div class="product-image"><img src="./assets/WhitePick.jpeg" alt="White Pick" /><button class="wishlist-toggle" data-name="White Pick" data-price="15000" data-image="./assets/WhitePick.jpeg" data-category="pick"><i class="ri-heart-3-line"></i></button></div>
+                    <div class="product-info"><span class="product-category">Pick</span><h3>White Pick</h3><p class="product-desc">Smooth and durable material.</p><div class="product-price"><span class="new-price">Rp 15.000</span></div><div class="product-actions"><button class="add-cart" data-name="White Pick" data-price="15000" data-image="./assets/WhitePick.jpeg" data-category="pick"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div>
+                </div>
+
+                <!-- STRINGS -->
+                <div class="product-card" data-category="string">
+                    <div class="product-image"><img src="./assets/BronzeString.jpeg" alt="Bronze String" /><button class="wishlist-toggle" data-name="Bronze String" data-price="120000" data-image="./assets/BronzeString.jpeg" data-category="string"><i class="ri-heart-3-line"></i></button></div>
+                    <div class="product-info"><span class="product-category">Strings</span><h3>Bronze String</h3><p class="product-desc">Warm acoustic tone.</p><div class="product-price"><span class="new-price">Rp 120.000</span></div><div class="product-actions"><button class="add-cart" data-name="Bronze String" data-price="120000" data-image="./assets/BronzeString.jpeg" data-category="string"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div>
+                </div>
+
+                <div class="product-card" data-category="string">
+                    <div class="product-image"><img src="./assets/NickelPlatedSteelString.jpeg" alt="Nickel Plated Steel String" /><button class="wishlist-toggle" data-name="Nickel Plated Steel String" data-price="135000" data-image="./assets/NickelPlatedSteelString.jpeg" data-category="string"><i class="ri-heart-3-line"></i></button></div>
+                    <div class="product-info"><span class="product-category">Strings</span><h3>Nickel Plated Steel String</h3><p class="product-desc">Balanced electric tone.</p><div class="product-price"><span class="new-price">Rp 135.000</span></div><div class="product-actions"><button class="add-cart" data-name="Nickel Plated Steel String" data-price="135000" data-image="./assets/NickelPlatedSteelString.jpeg" data-category="string"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div>
+                </div>
+
+                <div class="product-card" data-category="string">
+                    <div class="product-image"><img src="./assets/NylonString.jpeg" alt="Nylon String" /><button class="wishlist-toggle" data-name="Nylon String" data-price="95000" data-image="./assets/NylonString.jpeg" data-category="string"><i class="ri-heart-3-line"></i></button></div>
+                    <div class="product-info"><span class="product-category">Strings</span><h3>Nylon String</h3><p class="product-desc">Soft classical guitar strings.</p><div class="product-price"><span class="new-price">Rp 95.000</span></div><div class="product-actions"><button class="add-cart" data-name="Nylon String" data-price="95000" data-image="./assets/NylonString.jpeg" data-category="string"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div>
+                </div>
+
+                <!-- CAPOS -->
+                <div class="product-card" data-category="capo"><div class="product-image"><img src="./assets/AluminiumAlloyCapo.jpeg" alt="Aluminium Alloy Capo" /><button class="wishlist-toggle" data-name="Aluminium Alloy Capo" data-price="85000" data-image="./assets/AluminiumAlloyCapo.jpeg" data-category="capo"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Capo</span><h3>Aluminium Alloy Capo</h3><p class="product-desc">Strong and lightweight design.</p><div class="product-price"><span class="new-price">Rp 85.000</span></div><div class="product-actions"><button class="add-cart" data-name="Aluminium Alloy Capo" data-price="85000" data-image="./assets/AluminiumAlloyCapo.jpeg" data-category="capo"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+
+                <div class="product-card" data-category="capo"><div class="product-image"><img src="./assets/ClassicWoodCapo.jpeg" alt="Classic Wood Capo" /><button class="wishlist-toggle" data-name="Classic Wood Capo" data-price="95000" data-image="./assets/ClassicWoodCapo.jpeg" data-category="capo"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Capo</span><h3>Classic Wood Capo</h3><p class="product-desc">Elegant natural wood finish.</p><div class="product-price"><span class="new-price">Rp 95.000</span></div><div class="product-actions"><button class="add-cart" data-name="Classic Wood Capo" data-price="95000" data-image="./assets/ClassicWoodCapo.jpeg" data-category="capo"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+
+                <div class="product-card" data-category="capo"><div class="product-image"><img src="./assets/DarkWoodCapo.png" alt="Dark Wood Capo" /><button class="wishlist-toggle" data-name="Dark Wood Capo" data-price="99000" data-image="./assets/DarkWoodCapo.png" data-category="capo"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Capo</span><h3>Dark Wood Capo</h3><p class="product-desc">Premium dark wood style.</p><div class="product-price"><span class="new-price">Rp 99.000</span></div><div class="product-actions"><button class="add-cart" data-name="Dark Wood Capo" data-price="99000" data-image="./assets/DarkWoodCapo.png" data-category="capo"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+
+                <div class="product-card" data-category="capo"><div class="product-image"><img src="./assets/LightWoodCapo.jpeg" alt="Light Wood Capo" /><button class="wishlist-toggle" data-name="Light Wood Capo" data-price="99000" data-image="./assets/LightWoodCapo.jpeg" data-category="capo"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Capo</span><h3>Light Wood Capo</h3><p class="product-desc">Bright wood aesthetic.</p><div class="product-price"><span class="new-price">Rp 99.000</span></div><div class="product-actions"><button class="add-cart" data-name="Light Wood Capo" data-price="99000" data-image="./assets/LightWoodCapo.jpeg" data-category="capo"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+                
+                <!-- AMPS -->
+                <div class="product-card" data-category="amp"><div class="product-image"><img src="./assets/VoxAX30TopBoost.jpeg" alt="Vox AC30 Top Boost" /><button class="wishlist-toggle" data-name="Vox AC30 Top Boost" data-price="18750000" data-image="./assets/VoxAC30TopBoost.jpeg" data-category="amp"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Amps</span><h3>Vox AC30 Top Boost</h3><p class="product-desc">Legendary British tube amp with rich chime and powerful overdrive.</p><div class="product-price"><span class="new-price">Rp 18.750.000</span></div><div class="product-actions"><button class="add-cart" data-name="Vox AC30 Top Boost" data-price="18750000" data-image="./assets/VoxAC30TopBoost.jpeg" data-category="amp"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+
+                <div class="product-card" data-category="amp"><div class="product-image"><img src="./assets/FenderFSR65DLX.jpeg" alt="Fender FSR '65 Deluxe" /><button class="wishlist-toggle" data-name="Fender FSR '65 Deluxe" data-price="36000000" data-image="./assets/FenderFSR65DLX.jpeg" data-category="amp"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Amps</span><h3>Fender FSR '65 Deluxe</h3><p class="product-desc">Classic American clean tone with warm reverb and smooth breakup.</p><div class="product-price"><span class="new-price">Rp 36.000.000</span></div><div class="product-actions"><button class="add-cart" data-name="Fender FSR '65 Deluxe" data-price="36000000" data-image="./assets/FenderFSR65DLX.jpeg" data-category="amp"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+
+                <div class="product-card" data-category="amp"><div class="product-image"><img src="./assets/MarshallJTM45.jpeg" alt="Marshall JTM45" /><button class="wishlist-toggle" data-name="Marshall JTM45" data-price="38900000" data-image="./assets/MarshallJTM45.jpeg" data-category="amp"><i class="ri-heart-3-line"></i></button></div><div class="product-info"><span class="product-category">Amps</span><h3>Marshall JTM45</h3><p class="product-desc">Vintage British amplifier with iconic warm crunch and dynamic response.</p><div class="product-price"><span class="new-price">Rp 38.900.000</span></div><div class="product-actions"><button class="add-cart" data-name="Marshall JTM45" data-price="38900000" data-image="./assets/MarshallJTM45.jpeg" data-category="amp"><i class="ri-shopping-bag-line"></i>Add to Bag</button></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CART SIDEBAR ===================== -->
+    <aside class="cart" id="cart">
+        <div class="cart-header">
+            <h2><i class="ri-shopping-bag-3-fill"></i> Your Bag</h2>
+            <button class="close-cart">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+
+        <div class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <p>Total Items: <span class="total-items">0</span></p>
+                <p>Total Products: <span class="total-quantity">0</span></p>
+                <p>Subtotal: <span class="subtotal">Rp 0</span></p>
+            </div>
+
+            <button id="checkoutBtn" class="checkout-btn">
+                <i class="ri-secure-payment-line"></i>
+                Check Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================== PRODUCT DETAILS POPUP ===================== -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <button class="close-popup" type="button">
+            <i class="ri-close-line"></i>
+        </button>
+
+        <div class="pop-body">
+            <!-- Main Image -->
+            <div class="popup-left">
+                <button class="nav prev" type="button">
+                    <i class="ri-arrow-left-s-line"></i>
+                </button>
+
+                <!-- kosong dulu, akan diisi JavaScript -->
+                <img src="" id="mainImg" alt="Product Image" />
+
+                <button class="nav next" type="button">
+                    <i class="ri-arrow-right-s-line"></i>
+                </button>
+            </div>
+
+            <!-- Right Info -->
+            <div class="popup-right">
+                <span id="productCategory"></span>
+                <h2 id="productTitle"></h2>
+                <p id="productDescription"></p>
+                <h3 id="productPrice"></h3>
+
+                <div class="thumbnail-container" id="thumbnailContainer"></div>
+
+                <button class="popup-add-cart" id="popupAddCart" type="button">
+                    <i class="ri-shopping-bag-line"></i>
+                    Add to Bag
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- ===================== CHECKOUT POPUP ===================== -->
+<div class="checkout-popup" id="checkoutPopup">
+    <div class="checkout-scroll">
+        <div class="checkout-box">
+            <button class="close-checkout" type="button">
+                <i class="ri-close-line"></i>
+            </button>
+
+            <h2>
+                <i class="ri-secure-payment-fill"></i>
+                Checkout
+            </h2>
+
+            <!-- Customer Info -->
+            <div class="checkout-section">
+                <h3>Customer Information</h3>
+
+                <input type="text" id="customerName" placeholder="Full Name" />
+                <input type="email" id="customerEmail" placeholder="Email Address" />
+                <input type="tel" id="customerPhone" placeholder="Phone Number" />
+                <textarea
+                    id="customerAddress"
+                    placeholder="Complete Address"
+                ></textarea>
+            </div>
+
+            <!-- Shipping -->
+            <div class="checkout-section">
+                <h3>Shipping Method</h3>
+
+                <select id="shipping">
+                    <option value="JNE Express">JNE Express</option>
+                    <option value="J&T Express">J&T Express</option>
+                    <option value="SiCepat Ekspres">SiCepat Ekspres</option>
+                    <option value="Lion Parcel">Lion Parcel</option>
+                </select>
+            </div>
+
+            <!-- Payment -->
+            <div class="checkout-section">
+                <h3>Payment Method</h3>
+
+                <select id="paymentMethod">
+                    <option value="Mandiri">Mandiri</option>
+                    <option value="DANA">DANA</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BRI">BRI</option>
+                    <option value="BNI">BNI</option>
+                    <option value="GoPay">GoPay</option>
+                </select>
+            </div>
+
+            <!-- Order Summary -->
+             <div class="checkout-section">
+    <h3>
+        <i class="ri-fire-fill"></i>
+        Limited Promo
+    </h3>
+
+    <div class="promo-code-box">
+        <input
+            type="text"
+            id="promoCode"
+            placeholder="Enter promo code (GUITAR120)"
+            maxlength="10"
+            autocomplete="off"
+        />
+
+        <button
+            type="button"
+            id="applyPromoBtn"
+            class="apply-promo-btn"
+        >
+            Apply
+        </button>
+    </div>
+
+    <p id="promoInfo" class="promo-info">
+        Use code <strong>GUITAR120</strong> for a <strong>30%</strong> discount.
+    </p>
+</div>
+            <div class="checkout-summary">
+                <p>Total Products: <span id="checkoutTotalItems">0</span></p>
+                <p>Total Quantity: <span id="checkoutTotalQuantity">0</span></p>
+                <p>Total Price: <strong id="checkoutTotalPrice">Rp 0</strong></p>
+            </div>
+
+            <button id="payNow" class="pay-now-btn" type="button">
+                <i class="ri-lock-fill"></i>
+                Pay Now
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer" id="contact">
+        <!-- Top -->
+        <div class="footer-top">
+            <div class="container footer-top-box">
+                <p>ACCEPTED PAYMENT</p>
+
+                <div class="payment-icons">
+                    <span>Mandiri</span>
+                    <span>DANA</span>
+                    <span>BCA</span>
+                    <span>BRI</span>
+                    <span>BNI</span>
+                    <span>GoPay</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer -->
+        <div class="footer-main">
+            <div class="container footer-main-box">
+                <!-- Social -->
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com" target="_blank">
+                            <i class="ri-tiktok-fill"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com" target="_blank">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com" target="_blank">
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+
+                        <a href="https://x.com" target="_blank">
+                            <i class="ri-twitter-x-fill"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="footer-links">
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Term & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="javascript:void(0)" id="openRefundPanel">Guitar Refunds</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Compass || Site by Kean</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== OVERLAY ===================== -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script src="./dist/script/script.js"></script>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+    </script>
+
+    <!-- BACK TO TOP BUTTON -->
+<button id="backToTop" class="back-to-top" type="button" title="Back to Top">
+    <i class="ri-arrow-up-line"></i>
+</button>
+
+<!-- ORDER HISTORY PANEL -->
+<div class="order-history-panel" id="orderHistoryPanel">
+    <div class="order-history-box">
+
+        <button class="close-order-history" type="button">
+            <i class="ri-close-line"></i>
+        </button>
+
+        <h2>
+            <i class="ri-history-line"></i>
+            Order History
+        </h2>
+
+        <button id="clearOrderHistory" type="button" class="clear-history-btn">
+    <i class="ri-delete-bin-line"></i>
+    Clear History
+</button>
+
+        <!-- ACTIONS -->
+
+        <div id="orderHistoryList" class="order-history-list"></div>
+
+        <div id="orderHistoryEmpty" class="order-history-empty" style="display:none;">
+            No orders yet.
+        </div>
+
+    </div>
+</div>
+
+<div id="refundPanel" class="refund-panel">
+    <div class="refund-box">
+        <button class="close-refund" id="closeRefundBtn" type="button">
+            <i class="ri-close-line"></i>
+        </button>
+
+        <h2>
+            <i class="ri-refund-2-line"></i>
+            Refund Panel
+        </h2>
+
+        <p class="refund-subtitle">
+            Refund 80% of your transaction using Receipt ID
+        </p>
+
+        <div class="refund-item">
+            <label>Full Name</label>
+            <input id="refundFullName" type="text" placeholder="Your full name">
+        </div>
+
+        <div class="refund-item">
+            <label>Email</label>
+            <input id="refundEmail" type="email" placeholder="Email address">
+        </div>
+
+        <div class="refund-item">
+            <label>Phone Number</label>
+            <input id="refundPhone" type="text" placeholder="Phone number">
+        </div>
+
+        <div class="refund-item">
+            <label>Address</label>
+            <textarea id="refundAddress" placeholder="Full address"></textarea>
+        </div>
+
+        <div class="refund-item">
+            <label>Receipt ID</label>
+            <input id="refundReceipt" type="text" placeholder="Type your order receipt here. You can view all your order receipts in Order History.">
+        </div>
+
+        <button id="refundNowBtn" class="btn btn-primary refund-submit-btn" type="button">
+            <i class="ri-check-line"></i> Process Refund
+        </button>
+    </div>
+</div>
+
+<div id="clearConfirmModal" class="confirm-modal">
+    <div class="confirm-box">
+        <h3>Clear Order History?</h3>
+        <p>This action cannot be undone.</p>
+
+        <div class="confirm-actions">
+            <button id="confirmNo" class="btn-no">Cancel</button>
+            <button id="confirmYes" class="btn-yes">Yes, Clear</button>
+        </div>
+    </div>
+</div>
+
+<aside class="wishlist" id="wishlistPanel">
+        <div class="wishlist-header">
+            <h2><i class="ri-heart-3-fill"></i> Your Wishlist</h2>
+            <button class="close-wishlist" id="closeWishlist">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+
+        <div class="wishlist-items" id="wishlistItems">
+            </div>
+
+        <div class="wishlist-footer">
+            <p>Total Items: <span class="total-wishlist-items">0</span></p>
+        </div>
+    </aside>
+
+</body>
+
+</html>
